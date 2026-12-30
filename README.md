@@ -12,7 +12,7 @@ Starter template for repositories in iwamot's ecosystem.
 | `.github/workflows/auto-label.yml` | Labels PRs from their Conventional Commit title. |
 | `.github/workflows/dco.yml` | Checks that every PR commit carries a DCO sign-off. |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot PRs. |
-| `.github/workflows/dependency-review.yml` | Vulnerability and license review on PRs. |
+| `.github/workflows/dependency-review.yml` | Vulnerability review on PRs. |
 | `.github/workflows/oide.yml` | Pulls the files listed in `.github/Oidefile` from this template. See [Staying in sync](#staying-in-sync). |
 | `.github/workflows/release.yml` | Creates a GitHub Release when a `v*.*.*` tag is pushed, or from a manual run given the tag to create. |
 | `.github/workflows/renovate.yml` | Self-hosted Renovate runner (twice a day + on push to main). |
@@ -44,4 +44,4 @@ After clicking **Use this template**:
    - `iwamot/workflows/.github/workflows/release-homebrew-tap.yml` for Homebrew tap
 5. **Add language-specific files** as needed: `Dockerfile`, `package.json`, `pyproject.toml`, `.gitignore`, etc.
 6. **Extend `validate.sh`** with repo-specific lint (e.g. `mise run docker-lint Dockerfile`, language linters).
-7. **Review `mise.toml`'s `min_version`**: the template provides a default, but the minimum mise version is each repository's own decision. Bump it if your tasks require a newer feature, or drop it if no constraint is needed. This is *not* auto-bumped by Renovate.
+7. **Review `mise.toml`'s `min_version`**: the template provides a default, but the minimum mise version is each repository's own decision. Bump it if your tasks require a newer feature. CI installs this version, so keep the setting. This is *not* auto-bumped by Renovate.
